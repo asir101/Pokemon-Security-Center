@@ -1,0 +1,49 @@
+
+ÍNDICE DE MEDIDAS DE SEGURIDAD
+Pokémon Security Center (PSC)
+=========================================
+
+1. INTRODUCCIÓN A LA SEGURIDAD DE LA WEB
+   - Implementación de HTTPS con certificados SSL/TLS
+   - Sistema de detección de intrusos (IDS) estilo "Pokémon Vigilante"
+   - Firewall de aplicaciones web (WAF) contra ataques del Team Rocket
+   - Actualizaciones automáticas de seguridad semanales
+   - Políticas de seguridad basadas en estándares ISO 27001
+
+2. CONTROL DE ACCESOS
+   - Autenticación multi-factor (MFA) usando medallas de gimnasio como tokens
+   - RBAC (Role-Based Access Control) con tres niveles:
+     * Líder de Gimnasio (administrador)
+     * Investigador Pokémon (usuario avanzado)
+     * Entrenador básico (solo consulta)
+   - Sesiones con timeout automático (15 minutos de inactividad)
+   - Bloqueo después de 5 intentos fallidos de inicio de sesión
+   - IP whitelisting para administradores
+   - Captcha en formularios para prevenir bots maliciosos
+
+3. PROTECCIÓN DE DATOS
+   - Encriptación AES-256 para datos sensibles (Pokémon legendarios)
+   - Hashing de contraseñas con bcrypt (costo 12)
+   - Backup automático diario a ubicación externa cifrada
+   - Política de retención de datos (90 días para logs)
+   - Enmascaramiento de datos personales en registros
+   - Validación estricta de todos los inputs del usuario
+   - Preparación de consultas parametrizadas contra SQL Injection
+   - Sanitización de outputs contra XSS
+
+4. MONITORIZACIÓN
+   - Sistema de logging centralizado con Elastic Stack
+   - Alertas en tiempo real ante comportamientos sospechosos
+   - Dashboard de seguridad con métricas clave (intentos fallidos, accesos raros)
+   - Rotación automática de logs cada 7 días
+   - Monitorización de integridad de archivos (FIM)
+   - Análisis de tráfico en tiempo real con estadísticas por hora
+   - Generación de reportes semanales de seguridad para la Liga Pokémon
+   - Integración con sistema SIEM para correlación de eventos
+
+=========================================
+Medidas adicionales implementadas:
+- Código revisado en Poke-Labs
+- Pruebas de penetración mensuales
+- Plan de respuesta a incidentes (procedimiento de captura del Team Rocket)
+=========================================
