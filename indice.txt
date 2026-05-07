@@ -47,3 +47,32 @@ Medidas adicionales implementadas:
 - Pruebas de penetración mensuales
 - Plan de respuesta a incidentes (procedimiento de captura del Team Rocket)
 =========================================
+
+5. AUDITORÍA Y CUMPLIMIENTO NORMATIVO
+   - Auditorías de seguridad trimestrales por la Liga Pokémon
+   - Cumplimiento con normativa PGP (Pokémon General Protection)
+   - Registro de actividades en libro de auditoría inmutable
+   - Revisión de accesos privilegiados cada mes
+   - Evaluación de vulnerabilidades antes de cada torneo oficial
+
+6. RESPUESTA A INCIDENTES
+   - Equipo de respuesta rápida (Rapid Response Team - RRT)
+   - Protocolo de actuación ante robo de datos Pokémon
+   - Aislamiento automático de sistemas comprometidos
+   - Copias de seguridad de emergencia en ubicación secreta
+   - Plan de comunicación para entrenadores afectados
+   - Simulacros de ciberseguridad cada 2 meses
+
+7. SEGURIDAD EN EL CICLO DE VIDA DEL SOFTWARE
+   - Revisión de código por pares antes de implementar
+   - Entorno de pruebas aislado (Pokémon Sandbox)
+   - Escaneo automático de dependencias vulnerables
+   - Firmas digitales para actualizaciones del sistema
+   - Rollback automático si se detecta comportamiento anómalo
+
+8. SEGURIDAD FÍSICA INTEGRADA
+   - Control biométrico en salas de servidores
+   - Cámaras de vigilancia con análisis por IA
+   - Sensores de temperatura en racks de servidores
+   - Acceso por tarjetas RFID de medallas Pokémon
+   - Registro de entrada/salida de personal autorizado
