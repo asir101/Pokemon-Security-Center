@@ -1,0 +1,136 @@
+
+AUDITORÍA DE SEGURIDAD - POKÉMON SECURITY CENTER
+=========================================
+Fecha de auditoría: Noviembre 2025
+Auditores: Equipo de Seguridad de la Liga Pokémon
+
+=========================================
+POSIBLES VULNERABILIDADES DETECTADAS
+=========================================
+
+1. VULNERABILIDADES CRÍTICAS
+   -------------------------------------------------
+   a) Inyección SQL en el módulo de búsqueda de Pokémon
+      - Ubicación: /pokemon/search?name=
+      - Riesgo: Alto (posible extracción de datos de Pokémon legendarios)
+      - Evidencia: Parámetro 'name' no sanitizado correctamente
+   
+   b) Falta de rate limiting en login
+      - Ubicación: /api/auth/login
+      - Riesgo: Alto (vulnerable a ataques de fuerza bruta)
+      - Evidencia: Se realizaron 1000 intentos en 30 segundos sin bloqueo
+
+2. VULNERABILIDADES ALTAS
+   -------------------------------------------------
+   a) Exposición de información sensible en logs
+      - Ubicación: /var/log/psc/
+      - Riesgo: Alto (contraseñas en texto plano en archivos de log)
+      - Evidencia: Se encontraron credenciales en access.log
+   
+   b) Sesiones sin timeout configurado
+      - Ubicación: Toda la aplicación
+      - Riesgo: Medio-Alto (sesiones permanecen activas indefinidamente)
+      - Evidencia: Sesión activa después de 24 horas sin uso
+
+   c) XSS reflejado en panel de entrenadores
+      - Ubicación: /trainer/profile?name=
+      - Riesgo: Alto (ejecución de scripts maliciosos)
+      - Evidencia: Script inyectado se ejecutó en navegador
+
+3. VULNERABILIDADES MEDIAS
+   -------------------------------------------------
+   a) Cabeceras de seguridad incompletas
+      - CSP (Content-Security-Policy) no implementado
+      - HSTS no configurado
+      - X-Frame-Options no presente
+   
+   b) Versiones de software desactualizadas
+      - Apache 2.4.41 (vulnerable a CVE-2021-40438)
+      - OpenSSL 1.1.1 (requiere actualización a 1.1.1w+)
+   
+   c) Backup sin cifrar
+      - Ubicación: /backups/database/
+      - Riesgo: Medio (acceso físico podría comprometer datos)
+
+4. VULNERABILIDADES BAJAS
+   -------------------------------------------------
+   a) Server fingerprinting posible
+      - Headers HTTP revelan versión exacta del servidor
+   
+   b) Archivos .git expuestos (entorno de pruebas)
+      - Ubicación: /.git/ (debe eliminarse en producción)
+   
+   c) Usuarios inactivos no deshabilitados
+      - 20 cuentas de entrenadores sin actividad > 6 meses
+
+=========================================
+RECOMENDACIONES
+=========================================
+
+1. RECOMENDACIONES CRÍTICAS (Implementar en 24h)
+   -------------------------------------------------
+   ✓ Implementar consultas parametrizadas en todos los módulos con SQL
+   ✓ Configurar rate limiting: máximo 5 intentos/minuto por IP
+   ✓ Deshabilitar usuarios tras 5 intentos fallidos (bloqueo 30 min)
+
+2. RECOMENDACIONES ALTAS (Implementar en 72h)
+   -------------------------------------------------
+   ✓ Configurar timeout de sesión: 15 minutos de inactividad
+   ✓ Sanitizar todos los inputs de usuario con HTML Purifier
+   ✓ Rotar y cifrar logs de autenticación
+   ✓ Implementar scrubbing automático de datos sensibles en logs
+
+3. RECOMENDACIONES MEDIAS (Implementar en 1 semana)
+   -------------------------------------------------
+   ✓ Configurar cabeceras de seguridad:
+        - Content-Security-Policy: default-src 'self'
+        - Strict-Transport-Security: max-age=31536000
+        - X-Frame-Options: DENY
+   ✓ Actualizar todo el software a versiones parcheadas
+   ✓ Implementar cifrado AES-256 para backups
+   ✓ Establecer política de rotación de backups (30 días)
+
+4. RECOMENDACIONES BAJAS (Implementar en 1 mes)
+   -------------------------------------------------
+   ✓ Ocultar versión de servidor web
+   ✓ Eliminar archivos sensibles (.git, .env, debug.log)
+   ✓ Revisar y deshabilitar usuarios inactivos trimestralmente
+   ✓ Implementar escaneo automático de vulnerabilidades semanal
+
+=========================================
+PLAN DE ACCIÓN PRIORIZADO
+=========================================
+
+DÍA 1 (Emergencia):
+├── [CRÍTICO] Parchear inyección SQL en módulo de búsqueda
+├── [CRÍTICO] Configurar rate limiting en login
+└── [CRÍTICO] Implementar bloqueo por intentos fallidos
+
+DÍA 2-3:
+├── [ALTO] Configurar timeout de sesiones
+├── [ALTO] Sanitizar inputs en todos los formularios
+└── [ALTO] Cifrado de logs sensibles
+
+SEMANA 1-2:
+├── [MEDIO] Actualizar cabeceras de seguridad HTTP
+├── [MEDIO] Actualizar software y librerías
+└── [MEDIO] Cifrar backups existentes
+
+MES 1:
+├── [BAJO] Hardening general del servidor
+├── [BAJO] Documentación de políticas de seguridad
+└── [BAJO] Programa de concienciación para entrenadores
+
+=========================================
+RESPONSABLES ASIGNADOS
+=========================================
+- Líder de seguridad: Misty (coordinar parches críticos)
+- Equipo de desarrollo: Brock (implementar correcciones)
+- Auditoría interna: Profesor Oak (verificar cumplimiento)
+- Respuesta a incidentes: Officer Jenny (monitoreo continuo)
+
+=========================================
+FIRMAS DE APROBACIÓN
+=========================================
+Auditor: ____________________  Fecha: ________
+Líder de Seguridad: __________  Fecha: ________
