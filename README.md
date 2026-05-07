@@ -24,3 +24,8 @@ registro de eventos.
    seguimiento de Pokémon
 6. **Man-in-the-Middle**: Interceptación de comunicaciones entre centros 
    Pokémon
+
+## Actualización del Sistema (v2.0)
+El sistema ha sido mejorado con nuevas medidas de hardening y protección 
+contra ataques del Team Rocket. Ahora incluye autenticación biométrica
+de líderes de gimnasio y cifrado cuántico para Pokémon legendarios.
