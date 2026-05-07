@@ -1,0 +1,26 @@
+MEDIDA DE SEGURIDAD: AUTENTICACIÓN MULTI-FACTOR
+Pokémon Security Center (PSC)
+=========================================
+
+DESCRIPCIÓN:
+El sistema implementa autenticación en dos factores (2FA) para todos los
+entrenadores que acceden al sistema.
+
+CÓMO SE APLICA EN EL SISTEMA:
+1. Factor 1: Contraseña segura con requisitos:
+   - Mínimo 12 caracteres
+   - Mayúsculas, minúsculas, números y símbolos
+   - No puede ser una medalla Pokémon (evita palabras comunes)
+
+2. Factor 2: Código temporal enviado al PokeNav del entrenador
+   - Código válido por 60 segundos
+   - Se regenera automáticamente
+
+BENEFICIOS PARA POKÉMON SECURITY CENTER:
+- Evita accesos del Team Rocket aunque roben la contraseña
+- Cada intento fallido se registra en el sistema de logs
+- Los líderes de gimnasio tienen autenticación reforzada
+
+EJEMPLO PRÁCTICO:
+Un investigador intenta acceder a datos de Mewtwo -> Introduce contraseña
+-> Recibe código al PokeNav -> Sistema verifica -> Acceso concedido

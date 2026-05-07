@@ -1,0 +1,30 @@
+
+MEDIDA DE SEGURIDAD: CIFRADO DE DATOS
+Pokémon Security Center (PSC)
+=========================================
+
+DESCRIPCIÓN:
+Todos los datos sensibles del sistema se almacenan y transmiten 
+utilizando cifrado avanzado.
+
+CÓMO SE APLICA EN EL SISTEMA:
+1. Cifrado en reposo (datos almacenados):
+   - Algoritmo: AES-256 (Estándar OTAN en el mundo Pokémon)
+   - Base de datos de Pokémon legendarios completamente cifrada
+   - Archivos de respaldo (backups) cifrados con clave diferente
+
+2. Cifrado en tránsito (datos transmitidos):
+   - Protocolo TLS 1.3 para todas las comunicaciones
+   - Certificados SSL renovados cada 90 días
+   - VPN entre centros de investigación Pokémon
+
+QUÉ DATOS SE CIFRAN:
+- Ubicación de Pokémon raros
+- Estadísticas de combate de entrenadores elite
+- Estrategias de gimnasios
+- Datos personales de entrenadores (nombre, edad, medallas)
+
+PROTECCIÓN ADICIONAL:
+- Rotación de claves cada 30 días
+- Las claves maestras se guardan en un HSM (Hardware Security Module)
+- Si un dispositivo se pierde, se revoca su clave remotamente

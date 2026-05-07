@@ -1,0 +1,41 @@
+
+MEDIDA DE SEGURIDAD: MONITORIZACIÓN Y LOGS
+Pokémon Security Center (PSC)
+=========================================
+
+DESCRIPCIÓN:
+Sistema centralizado de registro de eventos que permite detectar
+actividades sospechosas en tiempo real.
+
+QUÉ SE REGISTRA (EVENTOS CRÍTICOS):
+1. Accesos al sistema:
+   - Inicios de sesión exitosos y fallidos
+   - Cambios en privilegios de usuarios
+   - Accesos fuera de horario laboral
+
+2. Operaciones sensibles:
+   - Consulta a datos de Pokémon legendarios
+   - Modificación de estrategias de gimnasio
+   - Transferencias de Pokémon entre centros
+
+3. Eventos de seguridad:
+   - Intentos de inyección SQL detectados
+   - Archivos modificados sin autorización
+   - Múltiples fallos de autenticación (posible ataque)
+
+POLÍTICAS DE GESTIÓN DE LOGS:
+- Retención: 90 días en almacenamiento activo
+- Rotación semanal de archivos de log
+- Compresión automática de logs antiguos
+- Checksum SHA-256 para detectar manipulaciones
+
+ALERTAS EN TIEMPO REAL:
+- 5 fallos de autenticación → Alerta al administrador
+- Acceso desde ubicación desconocida → Bloqueo automático
+- Descarga masiva de datos → Notificación a líder de gimnasio
+
+EJEMPLO PRÁCTICO:
+Team Rocket intenta acceder 10 veces al sistema -> 
+Sistema registra cada intento -> Contador supera umbral ->
+Alerta enviada al Centro de Seguridad Pokémon ->
+IP bloqueada automáticamente por 30 minutos
